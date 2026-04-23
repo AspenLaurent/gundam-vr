@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RX-78-2 Gundam VR Cockpit — Immersive 3D experience with AI Copilot HARO" />
+    <title>RX-78-2 GUNDAM — VR COCKPIT</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <!-- Canvas (Three.js renders here) -->
+    <canvas id="gc"></canvas>
+
+    <!-- ── HUD OVERLAY ── -->
+    <div id="hud">
+      <div id="hud-tl">
+        <div class="hud-label">RX-78-2 GUNDAM</div>
+        <div class="hud-val" id="h-spd">SPD: 0 km/s</div>
+        <div class="hud-val" id="h-thr">THR: IDLE</div>
+      </div>
+      <div id="hud-tr">
+        <div class="hud-val danger" id="h-heat">HEAT: 12%</div>
+        <div class="hud-val danger" id="h-tgt">TGT: 4 LOCKED</div>
+      </div>
+    </div>
+
+    <!-- Corner brackets -->
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+      <svg width="50" height="50" viewBox="-25 -25 50 50">
+        <line x1="-22" y1="0"  x2="-8"  y2="0"  stroke="#00e5ff" stroke-width="1.5" opacity=".7"/>
+        <line x1="8"   y1="0"  x2="22"  y2="0"  stroke="#00e5ff" stroke-width="1.5" opacity=".7"/>
+        <line x1="0"   y1="-22" x2="0" y2="-8"  stroke="#00e5ff" stroke-width="1.5" opacity=".7"/>
+        <line x1="0"   y1="8"   x2="0" y2="22"  stroke="#00e5ff" stroke-width="1.5" opacity=".7"/>
+        <circle cx="0" cy="0" r="4"  fill="none" stroke="#00e5ff" stroke-width="1"  opacity=".8"/>
+        <circle cx="0" cy="0" r="16" fill="none" stroke="#EF9F27" stroke-width=".8" opacity=".5"
+                stroke-dasharray="3 3"/>
+      </svg>
+    </div>
+
+    <!-- White flash on launch -->
+    <div id="flash"></div>
+
+    <!-- Drag hint -->
+    <div id="drag-hint">DRAG TO LOOK &nbsp;·&nbsp; CLICK TO FIRE</div>
+
+    <!-- Launch sequence log -->
+    <div id="seq-log"></div>
+
+    <!-- ── AI PANEL ── -->
+    <div id="ai-panel">
+      <div id="ai-panel-header">◈ HARO — AI COPILOT</div>
+      <div id="chat-log"></div>
+      <div id="chat-input-row">
+        <input
+          id="chat-input"
+          type="text"
+          maxlength="200"
+          placeholder="Talk to HARO… 'fire' / 'enemy status' / 'boost thrust'"
+          autocomplete="off"
+        />
+        <button id="chat-send-btn">SEND</button>
+      </div>
+    </div>
+
+    <!-- Scripts (order matters) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
